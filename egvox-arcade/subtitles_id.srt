@@ -1,0 +1,123 @@
+1
+00:00:00,000 --> 00:00:01,600
+PASANG!
+
+2
+00:00:05,165 --> 00:00:08,865
+Halo! Aku Lensa, host EGVOX ARCADE.
+
+3
+00:00:09,415 --> 00:00:14,515
+Ini Raka. Kamera di KEPALA merekam apa yang dilihat matanya.
+
+4
+00:00:15,000 --> 00:00:16,600
+KENCANGKAN!
+
+5
+00:00:20,165 --> 00:00:26,132
+Kamera di DADA: tangan dan benda yang dikerjakan terlihat jelas dan stabil.
+
+6
+00:00:27,115 --> 00:00:28,715
+LIHAT!
+
+7
+00:00:32,281 --> 00:00:37,714
+Itulah EGOCENTRIC VIDEO: video dari sudut pandang orang pertama.
+
+8
+00:00:42,204 --> 00:00:48,771
+EgvoX mempertemukan Contributor, Annotator, QA Specialist, Vendor dan Enterprise.
+
+9
+00:00:49,654 --> 00:00:51,254
+BACA SPEC!
+
+10
+00:00:53,704 --> 00:00:59,804
+Setiap project punya Capture Spec: posisi kamera, resolusi, FPS dan consent.
+
+11
+00:01:00,654 --> 00:01:02,254
+REKAM!
+
+12
+00:01:04,704 --> 00:01:09,871
+Rekam aktivitas nyata: gudang, dapur, bengkel, dan lainnya.
+
+13
+00:01:10,654 --> 00:01:12,254
+MINTA IZIN!
+
+14
+00:01:16,704 --> 00:01:21,737
+Merekam orang lain tanpa izin? DITOLAK. Consent itu wajib.
+
+15
+00:01:22,654 --> 00:01:24,254
+UNGGAH PRIVAT!
+
+16
+00:01:26,704 --> 00:01:32,804
+Raw video tidak pernah publik: upload privat, dicek checksum, lalu direview.
+
+17
+00:01:36,851 --> 00:01:42,084
+Klip diterima! Sekarang giliran Annotator dan QA Specialist.
+
+18
+00:01:42,919 --> 00:01:44,519
+LABEL!
+
+19
+00:01:46,557 --> 00:01:51,457
+Annotator memberi label: aksi, tangan, objek dan waktu.
+
+20
+00:01:52,183 --> 00:01:53,783
+CEK!
+
+21
+00:01:57,586 --> 00:02:02,620
+QA harus independen: tidak boleh memeriksa karya sendiri.
+
+22
+00:02:03,213 --> 00:02:04,813
+CEK LAGI!
+
+23
+00:02:06,851 --> 00:02:11,551
+Baterai tinggal satu. Babak terakhir: Marketplace!
+
+24
+00:02:12,101 --> 00:02:16,934
+Vendor mencari talenta di katalog. Tanpa harga publik!
+
+25
+00:02:17,501 --> 00:02:19,101
+REKRUT!
+
+26
+00:02:21,251 --> 00:02:26,618
+Harga hanya ada di private offer. Tanpa chat, semua terstruktur.
+
+27
+00:02:27,101 --> 00:02:28,701
+PILIH!
+
+28
+00:02:34,301 --> 00:02:35,901
+KIRIM DATASET!
+
+29
+00:02:44,451 --> 00:02:50,084
+DATASET DITERIMA! Contributor dibayar per unit video yang diterima.
+
+30
+00:02:51,201 --> 00:02:59,731
+Pilih peranmu, lalu daftar di marketplace EgvoX.
+
+31
+00:03:01,781 --> 00:03:06,701
+marketplace.egvox.ai/register

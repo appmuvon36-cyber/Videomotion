@@ -1,0 +1,10 @@
+/* Bundled faces (see CREDITS). Aliases used by the film code. */
+@font-face { font-family: 'Titan'; src: url(ArchivoBlack-Regular.ttf); font-display: block; }
+@font-face { font-family: 'VT'; src: url(DejaVuSansMono.ttf); font-display: block; }
+@font-face { font-family: 'Arch'; src: url(ComicRelief-Bold.ttf); font-display: block; }
+@font-face { font-family: 'Gochi'; src: url(ComicRelief-Bold.ttf); font-display: block; }
+@font-face { font-family: 'Silk'; src: url(unifont.otf); font-weight: 100 900; font-display: block; }
+@font-face { font-family: 'Inter'; src: url(Inter-Medium.otf); font-weight: 400 500; font-display: block; }
+@font-face { font-family: 'Inter'; src: url(Inter-Bold.otf); font-weight: 600 700; font-display: block; }
+@font-face { font-family: 'Inter'; src: url(Inter-ExtraBold.otf); font-weight: 800; font-display: block; }
+@font-face { font-family: 'Inter'; src: url(Inter-Black.otf); font-weight: 900; font-display: block; }

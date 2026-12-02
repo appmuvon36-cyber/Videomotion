@@ -1,0 +1,20 @@
+EGVOX ARCADE — credits for third-party material in the film
+
+Everything visual (stage, characters, all 11 microgame media, boss) and every sound (music and foley)
+is drawn or synthesised in code in this folder; no samples, stock images, footage or voice engine were used.
+
+Code toolkit
+- Lemo-Opuscar library (core/lib.js helpers, core/render tools, core/audio/sfx.py procedural foley)
+  github.com/lemomo-ai/lemo-opuscar — see its LICENSE
+
+Fonts (bundled in fonts/ or loaded from the library's core/fonts/)
+- Archivo Black — Omnibus-Type — SIL Open Font License 1.1 (fonts/OFL-ArchivoBlack.txt)
+- Comic Relief — Jeff Davis — SIL Open Font License 1.1 (fonts/OFL-ComicRelief.txt)
+- Inter — Rasmus Andersson — SIL Open Font License 1.1
+- DejaVu Sans Mono — DejaVu fonts — Bitstream Vera / DejaVu free license
+- GNU Unifont — Roman Czyborra et al. — SIL OFL 1.1 / GPLv2+ with font embedding exception
+- Lilita One (Juan Montoreano), Fredoka (Milena Brandão) — SIL OFL 1.1, via Lemo-Opuscar core/fonts/OFL.md
+
+Brand
+- "EgvoX" name, colours and content come from the EgvoX Master PRD v1.3 (owner: EgvoX). The wordmark in the
+  end card is set in type as a placeholder; replace it with the official artwork EgvoX_Official_Logo.webp.
