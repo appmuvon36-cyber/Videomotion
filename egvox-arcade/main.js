@@ -1,12 +1,41 @@
 // EGVOX ARCADE: film assembly. Stage ⇄ game through the camera monitor, reels, tiles, replay, events, texts.
 import { clamp, lerp, seg, eo, ei, eio, back, hash, TAU } from '/core/lib.js';
-import { SEGS, DUR, GAMES, R, livesAt, segAt, prevSeg, nextSeg, levelOf, readT } from './timeline.js';
+import { SEGS, DUR, GAMES, R, livesAt, segAt, prevSeg, nextSeg, levelOf, readT, VO_AT } from './timeline.js';
 import { P, toon, rr, circle, outlined, SCR, sunburst, monitor, host, battery, badge, recButton, card, cardBox, command, stamp, timer } from './toon.js';
 import { geom, drawHero, RAKA } from './hero.js';
 import { W, H, mk, TX, initTextures, crayon, paper, ink, blue, pixel, riso } from './games1.js';
 import { term, swiss, wood, pop, bit, boss } from './games2.js';
 
 const SCENES = { crayon, paper, ink, blue, pixel, riso, term, swiss, wood, pop, bit };
+// official logo + UI/UX mockups (assets/)
+const IMG = {};
+const UI_KEYS = ['mk_landing', 'mk_annot_contoh', 'mk_freelancer', 'mk_market_desk', 'mk_catalog_desk', 'mk_detail_proj', 'mk_register', 'mk_vendor_ws', 'mk_workspace', 'mk_upload', 'mk_annot_ws', 'mk_ent_dash', 'mk_admin', 'mk_ops_annot', 'mk_ops_consent', 'mk_ops_qa', 'mk_ops_delivery', 'mk_ops_dash'];
+const loadImg = (k, src) => new Promise(res => { const im = new Image(); im.onload = () => { IMG[k] = im; res(); }; im.onerror = () => res(); im.src = src; });
+const IMG_READY = Promise.all([loadImg('logo', 'assets/logo_egvox_alpha.png'), ...UI_KEYS.map(k => loadImg(k, `assets/ui/${k}.jpg`))]);
+const UI_LABEL = { mk_annot_contoh: 'Contoh data annotation', mk_market_desk: 'Marketplace EgvoX', mk_detail_proj: 'Detail Project · spesifikasi', mk_catalog_desk: 'Katalog Project', mk_ops_consent: 'ops · Review Konten & Consent', mk_upload: 'app · Upload privat', mk_ops_annot: 'ops · Annotation Workspace', mk_annot_ws: 'app · Workspace Annotator', mk_ops_qa: 'ops · Quality Assurance', mk_freelancer: 'Katalog Freelancer · tanpa harga', mk_vendor_ws: 'app · Vendor Workspace', mk_ops_delivery: 'ops · Packaging & Delivery' };
+
+// draw a UI mockup inside a rect: landscape covers with a slow push-in, portrait (phone) sits in a device frame and scrolls
+export function uiShot(ctx, key, lt, R = SCR, o = {}) {
+  const im = IMG[key]; if (!im) return;
+  ctx.save(); ctx.beginPath(); ctx.rect(R.x, R.y, R.w, R.h); ctx.clip();
+  ctx.fillStyle = '#e8f4f3'; ctx.fillRect(R.x, R.y, R.w, R.h);
+  ctx.strokeStyle = 'rgba(2,127,134,.12)'; ctx.lineWidth = 2; for (let x = R.x; x < R.x + R.w; x += 40) { ctx.beginPath(); ctx.moveTo(x, R.y); ctx.lineTo(x, R.y + R.h); ctx.stroke(); }
+  const ar = im.width / im.height, k = 1 + .07 * clamp(lt / 6);
+  if (ar > 1.15) {
+    const sc = Math.max(R.w / im.width, R.h / im.height) * k * (ar < 1.6 ? 1 : 1);
+    const w = im.width * sc, h = im.height * sc;
+    ctx.drawImage(im, R.x + (R.w - w) / 2, R.y + (R.h - h) * clamp(.5 - .0), w, h);
+  } else {
+    const ph = R.h * .94, sc = R.w * .42 / im.width, h = im.height * sc, w = im.width * sc;
+    const scroll = h > ph ? (h - ph) * clamp((lt - .6) / 5) : 0;
+    const x = R.x + (R.w - w) / 2, y = R.y + R.h * .03;
+    ctx.save(); ctx.beginPath(); ctx.roundRect(x - 12, y - 12, w + 24, ph + 24, 26); ctx.fillStyle = '#0c1416'; ctx.fill();
+    ctx.beginPath(); ctx.roundRect(x, y, w, ph, 16); ctx.clip(); ctx.drawImage(im, x, y - scroll, w, h); ctx.restore();
+  }
+  if (UI_LABEL[key] && !o.nolabel) { ctx.font = '22px "Lilita One"'; const tw = ctx.measureText(UI_LABEL[key]).width; ctx.fillStyle = 'rgba(2,127,134,.92)'; ctx.beginPath(); ctx.roundRect(R.x + 16, R.y + R.h - 50, tw + 30, 36, 18); ctx.fill(); ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.fillText(UI_LABEL[key], R.x + 31, R.y + R.h - 24); }
+  ctx.restore();
+}
+export const logo = (ctx, cx, cy, w) => { const im = IMG.logo; if (!im) return; const h = w * im.height / im.width; ctx.drawImage(im, cx - w / 2, cy - h / 2, w, h); };
 const cv = document.getElementById('c'), g = cv.getContext('2d');
 const GC = mk(W, H), gc = GC.getContext('2d');           // full-res game buffer
 const beatOf = s => 60 / R[s.r].bpm;
@@ -30,7 +59,7 @@ let MT = null;
 function drawStage(ctx, t, s, screenFn, o = {}) {
   const dark = o.dark || 0;
   sunburst(ctx, t, 0);
-  monitor(ctx, t, { rec: o.rec });
+  monitor(ctx, t, { rec: o.rec, logo });
   // screen content
   ctx.save(); rr(ctx, SCR.x, SCR.y, SCR.w, SCR.h, 10); ctx.clip(); screenFn(ctx); ctx.restore();
   // host
@@ -42,7 +71,7 @@ function drawStage(ctx, t, s, screenFn, o = {}) {
   recButton(ctx, 1725, 560, o.press || 0);
   if (dark) { // lights cut to one top spot on the host
     ctx.save(); ctx.fillStyle = `rgba(0,0,0,${.8 * dark})`; ctx.beginPath(); ctx.rect(0, 0, W, H);
-    ctx.moveTo(270 + 230, 800); ctx.ellipse(270, 800, 230, 60, 0, 0, TAU); ctx.moveTo(270 + 120, 0); ctx.lineTo(270 + 120, 0); ctx.fill('evenodd');
+    ctx.moveTo(270 + 230, 800); ctx.ellipse(270, 800, 230, 60, 0, 0, TAU); ctx.rect(SCR.x - 8, SCR.y - 8, SCR.w + 16, SCR.h + 16); ctx.moveTo(270 + 120, 0); ctx.lineTo(270 + 120, 0); ctx.fill('evenodd');
     const gr = ctx.createLinearGradient(0, 0, 0, 800); gr.addColorStop(0, `rgba(255,240,200,${.0})`); gr.addColorStop(1, `rgba(255,240,200,${.18 * dark})`);
     ctx.fillStyle = gr; ctx.beginPath(); ctx.moveTo(200, 0); ctx.lineTo(340, 0); ctx.lineTo(520, 800); ctx.lineTo(20, 800); ctx.fill(); ctx.restore();
   }
@@ -53,8 +82,8 @@ function titleScreen(ctx) {
   ctx.fillStyle = '#ffffff'; ctx.fillRect(SCR.x, SCR.y, SCR.w, SCR.h);
   ctx.fillStyle = '#e8f4f3'; for (let i = 0; i < 14; i++) ctx.fillRect(SCR.x + i * 60, SCR.y, 2, SCR.h);
   ctx.save(); ctx.textAlign = 'center';
-  ctx.font = '96px Titan'; ctx.fillStyle = P.tealD; ctx.fillText('EGVOX', 960, SCR.y + 170);
-  ctx.fillStyle = P.orange; ctx.fillText('ARCADE', 960, SCR.y + 270);
+  logo(ctx, 960, SCR.y + 150, 520);
+  ctx.font = '72px Titan'; ctx.fillStyle = P.orange; ctx.fillText('ARCADE', 960, SCR.y + 300);
   ctx.font = '40px "Lilita One"'; ctx.fillStyle = P.ink; ctx.fillText('Belajar Egocentric Video & Marketplace EgvoX', 960, SCR.y + 350);
   ctx.restore();
 }
@@ -106,7 +135,9 @@ function renderStage(t, s) {
   const pg = fromGame ? pv : failed ? pv.src : null;
   const screen = ctx => {
     if (toGame && lt > D - .7) { const th = thumb(nx, 0); ctx.drawImage(th, SCR.x, SCR.y, SCR.w, SCR.h); outlined(ctx, 'SIAP?', 960, SCR.y + SCR.h - 40, { font: '64px Titan', lw: 12 }); return; }
-    if (s.title && lt > 1.0) { titleScreen(ctx); return; }
+    if (s.title && (lt > 1.0 || !pg)) { titleScreen(ctx); return; }
+    const uiAt = pg ? 1.25 : .2;
+    if (s.ui && lt >= uiAt) { if (lt < uiAt + .12) { staticScreen(ctx, t); return; } uiShot(ctx, s.ui, lt - uiAt); return; }
     if (pg) { ctx.drawImage(lastThumb(pg), SCR.x, SCR.y, SCR.w, SCR.h); stamp(ctx, pg.ok, SCR.x + SCR.w - 150, SCR.y + 150, lt - IN * .8, .9); return; }
     staticScreen(ctx, t);
   };
@@ -210,7 +241,7 @@ function renderEnd(t, s) {
       const G = geom(1460, 800, 48, { armR: [2.6, .3], armL: [.3, 0], mouth: 'grin', bob: Math.abs(Math.sin(lt * 7)) * .15 });
       drawHero(g, G, { ...RAKA, lw: 6 });
     });
-    if (lt < zoomAt) card(g, 'Pilih peranmu, lalu daftar di marketplace EgvoX.', 960, 930, seg(lt, .4, .65) >= 1 ? 2 : seg(lt, .4, .65), { alpha: 1 - seg(lt, zoomAt - .25, zoomAt) });
+    if (lt < zoomAt) card(g, 'Pilih peranmu, lalu daftar di www.egvox.com.', 960, 930, seg(lt, .4, .65) >= 1 ? 2 : seg(lt, .4, .65), { alpha: 1 - seg(lt, zoomAt - .25, zoomAt) });
   }
   if (z >= .85) {
     g.save(); g.globalAlpha = seg(z, .85, 1);
@@ -218,11 +249,30 @@ function renderEnd(t, s) {
     g.fillStyle = '#e8f4f3'; for (let i = 0; i < 32; i++) g.fillRect(i * 60, 0, 2, H);
     g.textAlign = 'center';
     const k = back(seg(lt, zoomAt + 1, zoomAt + 1.4), 2);
-    g.save(); g.translate(960, 430); g.scale(k, k); g.font = '600 230px Fredoka'; g.fillStyle = P.tealD; g.fillText('EgvoX', 0, 0); g.restore();
-    g.font = '52px "Lilita One"'; g.fillStyle = P.ink; if (lt > zoomAt + 1.4) g.fillText('The Human Experience Data Network for AI & Robotics', 960, 560);
-    if (lt > zoomAt + 1.8) { g.fillStyle = P.tealD; g.beginPath(); g.roundRect(960 - 470, 630, 940, 110, 55); g.fill(); g.fillStyle = '#fff'; g.font = '58px "Lilita One"'; g.fillText('marketplace.egvox.ai/register', 960, 706); }
+    g.save(); g.translate(960, 250); g.scale(k, k); logo(g, 0, 0, 760); g.restore();
+    g.font = '46px "Lilita One"'; g.fillStyle = P.ink; if (lt > zoomAt + 1.4) g.fillText('The Human Experience Data Network for AI & Robotics', 960, 470);
+    // three surfaces of the product slide up: marketplace · workspace · operations
+    [['mk_landing', 340], ['mk_workspace', 960], ['mk_ops_dash', 1580]].forEach(([key, cx], i) => {
+      const u = eo(seg(lt, zoomAt + 1.6 + i * .15, zoomAt + 2.1 + i * .15)); if (u <= 0) return;
+      const R = { x: cx - 270, y: 560 + (1 - u) * 400, w: 540, h: 290 };
+      g.fillStyle = '#0c1416'; g.beginPath(); g.roundRect(R.x - 10, R.y - 10, R.w + 20, R.h + 20, 18); g.fill();
+      uiShot(g, key, 0, R, { nolabel: true });
+      g.font = '30px "Lilita One"'; g.fillStyle = P.tealD; g.fillText(['Marketplace', 'Workspace', 'Data Operations'][i], cx, R.y + R.h + 46);
+    });
+    if (lt > zoomAt + 2.6) {
+      const u = back(seg(lt, zoomAt + 2.6, zoomAt + 2.9), 2);
+      g.save(); g.translate(960, 985); g.scale(u, u);
+      g.fillStyle = P.tealD; g.beginPath(); g.roundRect(-760, -52, 640, 104, 52); g.fill(); g.fillStyle = '#fff'; g.font = '56px "Lilita One"'; g.fillText('www.egvox.com', -440, 20);
+      // store pills (plain text: download the EgvoX app)
+      [['Google Play', -20], ['App Store', 410]].forEach(([name, x]) => {
+        g.fillStyle = P.ink; g.beginPath(); g.roundRect(x, -52, 360, 104, 22); g.fill();
+        g.fillStyle = P.gold; g.beginPath(); g.roundRect(x + 22, -30, 44, 60, 10); g.fill(); g.fillStyle = P.ink; g.fillRect(x + 36, 18, 16, 4);
+        g.fillStyle = '#cfe1e1'; g.font = '24px "Lilita One"'; g.textAlign = 'left'; g.fillText('Download di', x + 86, -8);
+        g.fillStyle = '#fff'; g.font = '40px "Lilita One"'; g.fillText(name, x + 86, 32); g.textAlign = 'center'; });
+      g.restore();
+    }
     // REC → STOP
-    const stop = lt > D - 1.4;
+    const stop = lt > D - 1.6;
     g.fillStyle = stop ? P.ink : P.red; if (stop) g.fillRect(120, 90, 52, 52); else if (Math.floor(lt * 2) % 2 === 0) { g.beginPath(); g.arc(146, 116, 28, 0, TAU); g.fill(); }
     g.font = '52px "Lilita One"'; g.textAlign = 'left'; g.fillStyle = P.ink; g.fillText(stop ? 'STOP' : 'REC', 196, 134);
     g.restore();
@@ -251,7 +301,7 @@ for (const s of SEGS) {
   EV.push({ t: +s.t0.toFixed(4), type: 'seg', k: s.k, t1: +s.t1.toFixed(4), bpm: R[s.r].bpm, key: R[s.r].key, medium: s.medium || null });
   if (s.k === 'game') {
     EV.push({ t: s.t0, type: 'stab' });
-    if (s.medium === 'boss') { for (let i = 0; i < 6; i++) EV.push({ t: s.t0 + (1.5 + i * 2) * B + B * .9, type: 'piece', i }); EV.push({ t: s.t0 + D * .76, type: 'seal' }); EV.push({ t: s.t0 + D * .84, type: 'ship' }); continue; }
+    if (s.medium === 'boss') { for (let i = 0; i < 6; i++) EV.push({ t: s.t0 + (1.5 + i * 3) * B + B * .9, type: 'piece', i }); EV.push({ t: s.t0 + D * .7, type: 'seal' }); EV.push({ t: s.t0 + D * .8, type: 'ship' }); continue; }
     const act = { crayon: [[.58, 'klik']], paper: [[.55, 'buckle'], [.38, 'paper']], ink: [], blue: [], pixel: [[.7, 'coin']], riso: [[.5, 'bonk'], [.3, 'paper']], term: [[.5, 'beep'], [.8, 'lock']], swiss: [], wood: [[s.other ? .48 : .5, s.other ? 'stampok' : 'bonk']], pop: [[.3, 'slash'], [.6, 'pow']], bit: [[.62, 'macclick'], [.68, 'ding']] }[s.medium] || [];
     for (const [f, k] of act) EV.push({ t: s.t0 + D * f, type: 'foley', k, medium: s.medium });
     if (s.medium === 'ink') for (let i = 0; i < 8; i++) { const tt = s.t0 + (Math.round(D * .25 / B) + i) * B * .5 + B * .5; if (tt < s.t0 + D * .78) EV.push({ t: tt, type: 'foley', k: 'chop' }); }
@@ -275,8 +325,9 @@ for (const s of SEGS) {
   if (s.k === 'speed') { EV.push({ t: s.t0, type: 'reel' }); for (let i = 0; i < 3; i++) EV.push({ t: s.t0 + (2 + i) * B, type: 'reelstop' }); EV.push({ t: s.t0 + 5 * B, type: 'brassrun' }); }
   if (s.k === 'hush') for (let i = 0; i < 4; i++) EV.push({ t: s.t0 + i * B, type: 'heart' });
   if (s.k === 'tiles') { for (let i = 0; i < 8; i++) EV.push({ t: s.t0 + i * B * .5, type: 'flip' }); EV.push({ t: s.t0 + 4 * B, type: 'flipall' }); }
-  if (s.k === 'end') { EV.push({ t: s.t0 + .1, type: 'cheer' }); EV.push({ t: s.t1 - 1.4, type: 'stop' }); }
+  if (s.k === 'end') { EV.push({ t: s.t0 + .1, type: 'cheer' }); EV.push({ t: s.t1 - 1.6, type: 'stop' }); }
 }
+for (const b in VO_AT) EV.push({ t: VO_AT[b], type: 'vo', n: +b });
 EV.forEach(e => { e.t = +(+e.t).toFixed(4); });
 EV.sort((a, b) => a.t - b.t);
 window.EV = EV;
@@ -286,15 +337,15 @@ window.TEXTS = (t) => {
   const s = segAt(t), out = [];
   if (s.k === 'stage') { const lt = t - s.t0; for (const c of s.cards) if (lt >= c.a + .25 && lt <= c.b) { const b = cardBox(g, c.txt, 960, 930); out.push({ id: 'card', text: c.txt, x0: b.x0, y0: b.y0, x1: b.x1, y1: b.y1 }); } }
   if (s.k === 'end') { const lt = t - s.t0, D = s.t1 - s.t0, zoomAt = D * .58;
-    if (lt > .65 && lt < zoomAt - .25) { const b = cardBox(g, 'Pilih peranmu, lalu daftar di marketplace EgvoX.', 960, 930); out.push({ id: 'endcard', text: 'Pilih peranmu, lalu daftar di marketplace EgvoX.', x0: b.x0, y0: b.y0, x1: b.x1, y1: b.y1 }); }
-    if (lt > zoomAt + 1.8) out.push({ id: 'url', text: 'marketplace.egvox.ai/register', x0: 490, y0: 630, x1: 1430, y1: 740 }); }
+    if (lt > .65 && lt < zoomAt - .25) { const b = cardBox(g, 'Pilih peranmu, lalu daftar di www.egvox.com.', 960, 930); out.push({ id: 'endcard', text: 'Pilih peranmu, lalu daftar di www.egvox.com.', x0: b.x0, y0: b.y0, x1: b.x1, y1: b.y1 }); }
+    if (lt > zoomAt + 2.6) out.push({ id: 'url', text: 'www.egvox.com · Download di Google Play & App Store', x0: 160, y0: 930, x1: 1760, y1: 1040 }); }
   return out;
 };
 
 // ───────── boot ─────────
 initTextures();
 document.fonts.load('80px Titan'); ['80px "Lilita One"', '40px VT', '40px Arch', '40px Gochi', '700 40px Silk', '40px Silk', '800 40px Inter', '600 40px Fredoka'].forEach(f => document.fonts.load(f));
-document.fonts.ready.then(() => Promise.all(['80px Titan', '80px "Lilita One"', '40px VT', '40px Arch', '40px Gochi', '700 40px Silk', '800 40px Inter', '600 40px Fredoka'].map(f => document.fonts.load(f)))).then(() => {
+IMG_READY.then(() => document.fonts.ready).then(() => Promise.all(['80px Titan', '80px "Lilita One"', '40px VT', '40px Arch', '40px Gochi', '700 40px Silk', '800 40px Inter', '600 40px Fredoka'].map(f => document.fonts.load(f)))).then(() => {
   MT = mediumThumbs();
   const q = new URLSearchParams(location.search);
   if (q.get('t')) window.render(+q.get('t'));

@@ -194,12 +194,32 @@ for e in EV:
         elif k == 'pow':    add(FX, crash(.9), t, .25); add(FX, thump(1, 70), t, .4)
         elif k == 'ding':   add(FX, ding(.7), t, .2)
 
+# ───────── voice-over (16 scenes, user-supplied) with ducking ─────────
+from scipy.io import wavfile as _wf
+from scipy.ndimage import uniform_filter1d
+VOX = np.zeros(N)
+for e in EV:
+    if e['type'] != 'vo': continue
+    sr, v = _wf.read(os.path.join(HERE, 'assets', 'vo', 'trim', f"vo{e['n']:02d}.wav"))
+    v = v.astype(np.float64) / (32768 if v.dtype == np.int16 else 1)
+    if v.ndim > 1: v = v.mean(1)
+    assert sr == SR, sr
+    s0 = int(e['t'] * SR); VOX[s0:s0 + len(v)] += v[:max(0, N - s0)]
+# normalise speech to a steady level, then build the duck envelope (attack ~80 ms, release ~350 ms)
+pk = np.percentile(np.abs(VOX[VOX != 0]), 99.5) if np.any(VOX) else 1
+VOX = VOX / pk * .8
+act = uniform_filter1d((np.abs(VOX) > .02).astype(float), int(.25 * SR))
+act = np.clip(act * 4, 0, 1); act = uniform_filter1d(act, int(.35 * SR))
+duck_m = 10 ** (-11 / 20 * act); duck_f = 10 ** (-6 / 20 * act)
+MUS *= duck_m[:, None]; FX *= duck_f[:, None]
+
 # ambience: thin studio hum under the stage
 hum = lp(noise(DUR + 1.5), 220) * .02
 MUS[:len(hum), 0] += hum[:N]; MUS[:len(hum), 1] += hum[:N]
 
-mix = MUS * .9 + FX * .8
-mix = np.stack([limit(mix[:, 0], .95), limit(mix[:, 1], .95)], 1)
+mix = MUS * .72 + FX * .7 + VOX[:, None] * 1.0
+mix = mix * .9
+mix = np.stack([limit(mix[:, 0], .7), limit(mix[:, 1], .7)], 1)
 os.makedirs(os.path.join(HERE, 'out'), exist_ok=True)
 out = os.path.join(HERE, 'out', 'mix.wav')
 wavfile.write(out, SR, (np.clip(mix, -1, 1) * 32767).astype(np.int16))

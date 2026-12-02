@@ -1,6 +1,6 @@
 # EGVOX ARCADE — video motion graphic edukasi Egocentric Video & Marketplace EgvoX
 
-Gaya **Microgame Frenzy** · 1920×1080 · 24 fps · 3:07 · Bahasa Indonesia · tanpa voice-over (kartu host di layar)
+Gaya **Microgame Frenzy** · 1920×1080 · 24 fps · 4:08 · Bahasa Indonesia · 16 scene voice-over · logo resmi · mockup UI/UX
 
 | File | Isi |
 |---|---|
@@ -16,4 +16,6 @@ Gaya **Microgame Frenzy** · 1920×1080 · 24 fps · 3:07 · Bahasa Indonesia ·
 Alur edukasi: kamera kepala → kamera dada → POV egocentric → Capture Spec → rekam → consent (gagal) → upload privat →
 label → QA independen (gagal, lalu benar) → rekrut tanpa harga publik → private offer tanpa chat → BOSS: kirim dataset.
 
-Ganti wordmark teks "EgvoX" di end card dengan logo resmi `EgvoX_Official_Logo.webp` bila tersedia (main.js, `renderEnd`).
+VO → adegan (dari nama file VO = nomor kartu storyboard): setiap VO adalah satu blok di `timeline.js` (`B(n)`).
+Blok berlangsung minimal sepanjang VO-nya (jeda panggung yang memanjang, microgame tetap). Ganti VO: taruh mp3 di
+`assets/vo/voNN.mp3`, jalankan `tools/vo_trim.sh`, salin durasinya ke `VO` di `timeline.js`, lalu `build.sh`.

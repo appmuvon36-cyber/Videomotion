@@ -1,7 +1,12 @@
 EGVOX ARCADE — credits for third-party material in the film
 
-Everything visual (stage, characters, all 11 microgame media, boss) and every sound (music and foley)
-is drawn or synthesised in code in this folder; no samples, stock images, footage or voice engine were used.
+The stage, characters, all 11 microgame media, boss, music and foley are drawn or synthesised in code in this
+folder; no samples, stock images or footage were used.
+
+Supplied by the user (EgvoX), used with their permission:
+- Voice-over: 16 scenes, assets/vo/vo01.mp3 … vo16.mp3
+- Official logo: assets/logo_egvox.png (transparent copy: assets/logo_egvox_alpha.png, background keyed only)
+- UI/UX mockups of the EgvoX apps: crops in assets/ui/
 
 Code toolkit
 - Lemo-Opuscar library (core/lib.js helpers, core/render tools, core/audio/sfx.py procedural foley)
@@ -16,5 +21,6 @@ Fonts (bundled in fonts/ or loaded from the library's core/fonts/)
 - Lilita One (Juan Montoreano), Fredoka (Milena Brandão) — SIL OFL 1.1, via Lemo-Opuscar core/fonts/OFL.md
 
 Brand
-- "EgvoX" name, colours and content come from the EgvoX Master PRD v1.3 (owner: EgvoX). The wordmark in the
-  end card is set in type as a placeholder; replace it with the official artwork EgvoX_Official_Logo.webp.
+- "EgvoX" name, logo, colours and content belong to EgvoX (Master PRD v1.3). Website: www.egvox.com.
+- "Google Play" and "App Store" appear as plain text names only (no store badge artwork); they are trademarks of
+  Google LLC and Apple Inc.

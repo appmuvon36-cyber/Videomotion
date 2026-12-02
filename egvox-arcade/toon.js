@@ -68,7 +68,7 @@ export function monitor(g, t, o = {}) {
   // screen bezel
   g.save(); rr(g, x - 8, y - 8, w + 16, h + 16, 18); g.fillStyle = P.ink; g.fill(); g.restore();
   // brand plate
-  g.save(); g.font = '30px "Lilita One"'; g.fillStyle = P.tealD; g.textAlign = 'left'; g.fillText('EgvoX', x + 30, y + h + 28); g.restore();
+  if (o.logo) { rr(g, x + 14, y + h + 4, 150, 40, 12); g.fillStyle = '#fff'; g.fill(); o.logo(g, x + 89, y + h + 24, 128); }
 }
 
 // ───────── host: "Lensa", a box camera with one lens eye ─────────

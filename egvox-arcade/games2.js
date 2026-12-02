@@ -210,10 +210,10 @@ export function boss(g, lt, S, thumbs) {
   g.fillStyle = '#e8f4f3'; g.fillRect(0, 0, W, H);
   g.strokeStyle = 'rgba(2,127,134,.12)'; g.lineWidth = 2; for (let x = 0; x < W; x += 60) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); } for (let y = 0; y < H; y += 60) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
   // conveyor to ENTERPRISE dock
-  g.fillStyle = '#263f42'; g.fillRect(0, 820, W, 60); g.fillStyle = '#42595b'; for (let i = 0; i < 40; i++) { const x = ((i * 60 - lt * 240 * seg(p, .8, 1)) % 2400 + 2400) % 2400 - 120; g.fillRect(x, 830, 30, 40); }
+  g.fillStyle = '#263f42'; g.fillRect(0, 820, W, 60); g.fillStyle = '#42595b'; for (let i = 0; i < 40; i++) { const x = ((i * 60 - lt * 240 * seg(p, .78, 1)) % 2400 + 2400) % 2400 - 120; g.fillRect(x, 830, 30, 40); }
   g.fillStyle = '#027F86'; g.fillRect(1640, 380, 280, 440); g.fillStyle = '#fff'; g.font = '700 44px Inter'; g.fillText('ENTERPRISE', 1660, 450); g.font = '500 30px Inter'; g.fillText('dock', 1660, 495);
   // the package (camera case style) assembling at center
-  const ship = seg(p, .84, 1), bx = lerp(960, 1780, ei(ship)), by = 680;
+  const ship = seg(p, .8, 1), bx = lerp(960, 1780, ei(ship)), by = 680;
   const slots = [
     ['KLIP VIDEO', 'pixel', [-230, -110]], ['LABEL', 'swiss', [0, -110]], ['QA LULUS', 'wood', [230, -110]],
     ['METADATA', 'blue', [-230, 40]], ['RIGHTS MANIFEST', 'riso', [0, 40]], ['CHECKSUM', 'term', [230, 40]],
@@ -223,7 +223,7 @@ export function boss(g, lt, S, thumbs) {
   g.fillStyle = '#FC840E'; g.beginPath(); g.roundRect(-380, -230, 760, 420, 30); g.fill(); g.lineWidth = 8; g.strokeStyle = '#0c1416'; g.stroke();
   g.fillStyle = '#fff'; g.font = '800 40px Inter'; g.textAlign = 'center'; g.fillText('DATASET · EgvoX', 0, -180);
   slots.forEach(([lab, med, [sx, sy]], i) => {
-    const a = (1.5 + i * 2) * B, u = seg(lt, a, a + B);                        // one piece per 2 beats
+    const a = (1.5 + i * 3) * B, u = seg(lt, a, a + B);                        // one piece per 2 beats
     const isRights = med === 'riso';
     g.save(); g.translate(sx, sy);
     g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(-100, -60, 200, 120);
@@ -240,7 +240,7 @@ export function boss(g, lt, S, thumbs) {
     g.restore();
   });
   // lid closes, seal
-  if (p > .76) { const k = back(seg(p, .76, .82), 2.6); g.save(); g.scale(k, k); g.fillStyle = '#2EE59D'; g.beginPath(); g.arc(300, 150, 70, 0, TAU); g.fill(); g.lineWidth = 8; g.strokeStyle = '#0c1416'; g.stroke(); g.fillStyle = '#0c1416'; g.font = '900 64px Inter'; g.fillText('✓', 300, 172); g.restore(); }
+  if (p > .7) { const k = back(seg(p, .7, .76), 2.6); g.save(); g.scale(k, k); g.fillStyle = '#2EE59D'; g.beginPath(); g.arc(300, 150, 70, 0, TAU); g.fill(); g.lineWidth = 8; g.strokeStyle = '#0c1416'; g.stroke(); g.fillStyle = '#0c1416'; g.font = '900 64px Inter'; g.fillText('✓', 300, 172); g.restore(); }
   g.restore();
   // Raka (home toon) pushing it at the end, with both cameras
   const rx = bx - 560, run = ship > 0;
