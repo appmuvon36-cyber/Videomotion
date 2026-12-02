@@ -1,0 +1,14 @@
+BOLT LEARNS A TOWEL — an EgvoX episode · credits for third-party material
+
+Style      Sci-Fi Sitcom Toon, inspired by adult-swim-era sci-fi sitcom cartoons. All characters (DARA, BOLT, the creatures),
+           the portal "EgvoX Gate", worlds and props are original and drawn in code (toon.js, cast.js, worlds.js, main.js).
+Toolkit    Lemo-Opuscar by Lemomo (LemoLab), https://github.com/lemomo-ai/lemo-opuscar — core/ tools; toon.js and the
+           eye/mouth/hand helpers in cast.js are adapted from its scifi-toon demo (MIT License).
+Music/SFX  Synthesized in code (mix.py + Lemo-Opuscar core/audio/sfx.py). No samples.
+Voices     Supplied by EgvoX (assets/vo/), one file per line. Robot voice processing in mix.py.
+Fonts      Fredoka (Milena Brandão), via Lemo-Opuscar core/fonts — SIL OFL 1.1 · Archivo Black (Omnibus-Type) — SIL OFL 1.1
+           (fonts/OFL-ArchivoBlack.txt) · DejaVu Sans Mono — DejaVu fonts license · Inter (Rasmus Andersson) — SIL OFL 1.1
+Brand      "EgvoX" name, official logo and UI/UX mockups (assets/) belong to EgvoX and are used with its permission.
+           Website www.egvox.com · Instagram @egvox.robotics. The Instagram glyph is drawn as a generic camera outline.
+Facts      S05 figures: Associated Press report (2026) on paid egocentric data collection, quoting Micro1's VP of robotics
+           ("billions of hours") and market research estimates (~30 % a year growth for data collection & labeling).
