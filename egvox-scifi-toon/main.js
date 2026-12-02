@@ -148,8 +148,8 @@ K.factoryWide = (lt, s, t) => {
   robotRow(t, 560, .5, 9, 160, 200, 1); robotRow(t, 660, .62, 7, 260, 240, 4);
   arrival(lt, t);
   vacuumBot(1500, 900, 1.1, t, 1);
-  D(480, 940, .62, { face: 1, look: [.6, -.1] }, t);
-  B(820, 940, .7, { face: 1, shock: 1, look: [.5, -.3], armL: [-200, -380], armR: [200, -380] }, t);
+  D(470, 950, .7, { face: 1, look: [.6, -.1] }, t);
+  B(840, 950, .78, { face: 1, shock: 1, look: [.5, -.3], armL: [-200, -380], armR: [200, -380] }, t);
   worldTag(WORLD.factory.tag, lt, WORLD.factory.tagCol);
 };
 K.factoryScreen = (lt, s, t) => {
@@ -184,8 +184,8 @@ K.billboard = (lt, s, t) => {
 K.swampWide = (lt, s, t) => {
   cam(960, 540, 1); bg('swamp', t); arrival(lt, t, 300, 420);
   labelSlug(1450, 760, 1.0, t);
-  D(520, 930, .62, { face: 1, look: [.6, -.2] }, t);
-  B(860, 930, .7, { face: 1, look: [.4, -.6], sm: -.2 }, t);
+  D(510, 950, .7, { face: 1, look: [.6, -.2] }, t);
+  B(880, 950, .78, { face: 1, look: [.4, -.6], sm: -.2 }, t);
   worldTag(WORLD.swamp.tag, lt, WORLD.swamp.tagCol);
 };
 K.annotInsert = (lt, s, t) => {
@@ -320,8 +320,8 @@ K.vault = (lt, s, t) => {
 };
 K.beigeWide = (lt, s, t) => {
   cam(960, 540, 1); bg('beige', t); arrival(lt, t, 1500, 420);
-  D(560, 930, .62, { face: 1, look: [.6, 0], lid: .5 }, t);
-  B(980, 930, .7, { face: -1, look: [-.6, -.3], armR: [230, -300], sm: -.3 }, t);
+  D(550, 950, .7, { face: 1, look: [.6, 0], lid: .5 }, t);
+  B(1000, 950, .78, { face: -1, look: [-.6, -.3], armR: [230, -300], sm: -.3 }, t);
   worldTag(WORLD.beige.tag, lt, WORLD.beige.tagCol);
 };
 K.montage = (lt, s, t) => {
@@ -362,11 +362,12 @@ K.homeBack = (lt, s, t) => {
 K.foldInsert = (lt, s, t) => {
   cam(960, 540, 1); push(); cam(960, 600, 2.2); bg('home', t); pop();
   const f = seg(lt, .2, 1.6), stage = Math.min(3, Math.floor(f * 4));
-  const w = [700, 350, 350, 175][stage], h = [440, 440, 220, 220][stage];
+  const w = [760, 380, 380, 380][stage], h = [480, 480, 240, 240][stage];
   push(); translate(960, 600); shape(rect(-w / 2, -h / 2, w, h), { fill: '#e95f76', lw: 7, shade: () => fillOnly(rect(-w / 2, -10, w, 20), '#ffffff', { boil: .3 }) }); pop();
   // Bolt's tools working
   push(); translate(960 - w / 2 - 80, 600); rotate(-.6 + Math.sin(t * 20) * .2); for (let i = -1; i <= 1; i++) stroke(spline([[0, 0], [i * 26, -50], [i * 14, -100], [0, -110]], false), 6); pop();
   push(); translate(960 + w / 2 + 80, 600); rotate(.5 - Math.sin(t * 20) * .2); shape(rr(-40, -110, 80, 90, 14), { fill: PAL.metal, lw: 7 }); pop();
+  if (lt > 1.9) chip('PERFECT FOLD', 960, 330, { fill: '#ffd23a', font: '600 54px Fredoka' });
   if (lt > 1.7) { const k = seg(lt, 1.7, 2.0); for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; stroke([[960 + Math.cos(a) * (140 + k * 40), 600 + Math.sin(a) * (140 + k * 40)], [960 + Math.cos(a) * (190 + k * 60), 600 + Math.sin(a) * (190 + k * 60)]], 8, { line: '#ffd23a' }); } }
 };
 K.boltCam = (lt, s, t) => {

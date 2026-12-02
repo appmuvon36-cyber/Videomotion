@@ -1,6 +1,6 @@
 # BOLT LEARNS A TOWEL — an EgvoX episode
 
-Sci-Fi Sitcom Toon · 1920×1080 · 24 fps · English · ≈ 4 min (final length follows the voice files)
+Sci-Fi Sitcom Toon · 1920×1080 · 24 fps · English · 4:52 · 47 voice lines (DARA, BOLT) with lip-sync
 
 A panicking house robot opens a portal to learn one chore, and his deadpan human roommate (a Video Contributor with a head
 camera and a chest camera) drags him through five worlds: why robots need real human data, what Data Annotators do,
