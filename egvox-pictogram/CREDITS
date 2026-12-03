@@ -1,0 +1,12 @@
+EGVOX · PICTOGRAM MOTION — credits for third-party material
+
+Style      Pictogram Motion (grammar of geometric pictogram systems and broadcast identity graphics). All pictograms, the
+           palette (Ember, Lagoon, Saffron, Orchid, Harbour, Deep) and the cards are original, drawn in code.
+Toolkit    Lemo-Opuscar by Lemomo (LemoLab), https://github.com/lemomo-ai/lemo-opuscar — core/ render tools; engine.js
+           (grid pattern, motifs, mask-slide type, easing) is adapted from its pictogram-motion demo (MIT License).
+Music/SFX  Synthesized in code (mix.py + Lemo-Opuscar core/audio/sfx.py). No samples.
+Voice      Supplied by EgvoX (assets/vo/V01–V09).
+Fonts      Inter (Rasmus Andersson) — SIL OFL 1.1 · DejaVu Sans Mono — DejaVu fonts license.
+Brand      "EgvoX" name, official logo and UI/UX mockups (assets/) belong to EgvoX, used with its permission.
+           www.egvox.com · Instagram @egvox.robotics (drawn as a generic camera outline, not the Instagram logo).
+Facts      "~30 % a year": market research estimates for data collection & labeling, cited by the Associated Press (2026).
