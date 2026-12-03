@@ -1,0 +1,103 @@
+1
+00:00:02,000 --> 00:00:06,483
+Robotics and AI teams need egocentric video they can trust.
+
+2
+00:00:06,503 --> 00:00:11,050
+Here's how EgvoX takes a dataset from spec to delivery.
+
+3
+00:00:12,005 --> 00:00:16,261
+It starts with a verified Dataset Vendor and a project spec: activities,
+
+4
+00:00:16,281 --> 00:00:20,255
+camera mounting, resolution, volume, and acceptance criteria.
+
+5
+00:00:21,277 --> 00:00:22,546
+Discover Contributors,
+
+6
+00:00:22,566 --> 00:00:26,238
+Data Annotators and QA Specialists by capability and equipment,
+
+7
+00:00:26,258 --> 00:00:29,127
+not by price. Shortlist them, then recruit.
+
+8
+00:00:30,005 --> 00:00:32,002
+Every binding offer is private,
+
+9
+00:00:32,022 --> 00:00:36,556
+and funds are reserved in your Recruitment Balance before work begins.
+
+10
+00:00:36,576 --> 00:00:39,855
+Accepted terms become a versioned Work Order.
+
+11
+00:00:40,914 --> 00:00:44,601
+Contributors record to your capture spec, in real kitchens,
+
+12
+00:00:44,621 --> 00:00:48,364
+workshops and warehouses, with head and chest cameras.
+
+13
+00:00:49,095 --> 00:00:52,589
+Raw video goes straight into private storage: checksummed,
+
+14
+00:00:52,609 --> 00:00:55,745
+quarantined and validated. It is never public.
+
+15
+00:00:56,732 --> 00:01:00,977
+Add annotation when you need it: hands, objects and actions,
+
+16
+00:01:00,997 --> 00:01:02,982
+labeled to your schema.
+
+17
+00:01:03,823 --> 00:01:07,292
+Independent QA reviews every unit against the spec,
+
+18
+00:01:07,312 --> 00:01:08,866
+the labels and consent.
+
+19
+00:01:08,886 --> 00:01:13,273
+Only accepted units are paid, and only accepted units ship.
+
+20
+00:01:14,186 --> 00:01:17,608
+You receive a complete dataset package: files, metadata,
+
+21
+00:01:17,628 --> 00:01:20,436
+annotations, and a data rights manifest.
+
+22
+00:01:21,277 --> 00:01:22,730
+Need it fully managed?
+
+23
+00:01:22,750 --> 00:01:26,547
+Enterprises sign one contract, and EgvoX runs collection,
+
+24
+00:01:26,567 --> 00:01:29,127
+annotation and QA under your SLA.
+
+25
+00:01:30,005 --> 00:01:31,866
+EgvoX. From spec to dataset.
+
+26
+00:01:31,886 --> 00:01:34,655
+Start your project at www.egvox.com.

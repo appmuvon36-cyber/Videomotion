@@ -1,0 +1,7 @@
+EgvoX · "From Spec to Dataset" — Isometric Infographic (B2B)
+World      Isometric board drawn procedurally (film.js); engine from the Lemo-Opuscar Isometric Infographic demo (MIT).
+Facts      Pipeline steps follow the EgvoX Master PRD v1.3 (KYB, Recruitment Balance, Work Order, private media, QA, Data Rights Manifest).
+Brand      EgvoX logo supplied by the client.
+Music/SFX  Synthesised in code (mix.py, Lemo-Opuscar core/audio/sfx.py). No samples.
+Voice      Narration recorded by the client (assets/vo/B01–B11).
+Fonts      Poppins (stand-in for Jost) — SIL OFL 1.1 / free licences.

@@ -1,0 +1,7 @@
+EgvoX · "How EgvoX Works in 60 Seconds" — Mascot Screencast
+UI         EgvoX workspace redrawn in HTML/CSS from the EgvoX-AI repository (labels from apps/web/workspace, lib/onboarding-options.ts). Sample data only.
+Mascot     "Pix", original pixel character (pix.js). Engine grammar adapted from the Lemo-Opuscar Mascot Screencast demo (MIT).
+Brand      EgvoX logo supplied by the client.
+Music/SFX  Synthesised in code (mix.py, Lemo-Opuscar core/audio/sfx.py). No samples.
+Voice      Narration recorded by the client (assets/vo/S01–S08).
+Fonts      Inter (Rasmus Andersson), DejaVu Sans Mono, Poppins (storyboard) — SIL OFL 1.1 / free licences.
