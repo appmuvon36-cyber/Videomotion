@@ -1,0 +1,247 @@
+1
+00:00:00,450 --> 00:00:00,929
+Hello,
+
+2
+00:00:00,929 --> 00:00:06,683
+and welcome to today's lesson: how your everyday life can teach a robot,
+
+3
+00:00:06,683 --> 00:00:08,551
+and pay you for it.
+
+4
+00:00:09,700 --> 00:00:11,617
+This is egocentric video.
+
+5
+00:00:11,617 --> 00:00:15,451
+Egocentric means seen from your own point of view.
+
+6
+00:00:15,451 --> 00:00:18,135
+The camera goes where your eyes go,
+
+7
+00:00:18,135 --> 00:00:20,938
+so it sees exactly what you see.
+
+8
+00:00:21,950 --> 00:00:24,182
+Method one: the head camera.
+
+9
+00:00:24,182 --> 00:00:26,733
+Strapped to a headband or a cap,
+
+10
+00:00:26,733 --> 00:00:31,227
+it follows your gaze and catches both hands at work.
+
+11
+00:00:32,450 --> 00:00:36,412
+Method two: the chest camera. Clipped to a harness,
+
+12
+00:00:36,412 --> 00:00:42,512
+it stays steady and keeps your hands and tools in the center of the frame.
+
+13
+00:00:43,700 --> 00:00:46,143
+Now, a little history. In the 1980s,
+
+14
+00:00:46,143 --> 00:00:51,165
+wearable computing pioneers were already strapping cameras to their heads.
+
+15
+00:00:51,165 --> 00:00:51,708
+In 2004,
+
+16
+00:00:51,708 --> 00:00:56,595
+a research camera worn around the neck snapped a photo every 30 seconds,
+
+17
+00:00:56,595 --> 00:00:59,252
+to help people remember their day.
+
+18
+00:01:00,450 --> 00:01:04,960
+In 2018, 32 people filmed their own kitchens with head cameras:
+
+19
+00:01:04,960 --> 00:01:06,392
+55 hours of cooking.
+
+20
+00:01:06,392 --> 00:01:10,115
+In 2021, a global project gathered over 3,600 hours,
+
+21
+00:01:10,115 --> 00:01:13,257
+from 931 camera wearers in 9 countries.
+
+22
+00:01:14,450 --> 00:01:17,052
+And today, robot makers want far more.
+
+23
+00:01:17,052 --> 00:01:19,928
+Humanoid robots are being built for homes,
+
+24
+00:01:19,928 --> 00:01:21,640
+warehouses and factories,
+
+25
+00:01:21,640 --> 00:01:25,688
+and they may need billions of hours of human examples.
+
+26
+00:01:27,200 --> 00:01:28,589
+Why first person?
+
+27
+00:01:28,589 --> 00:01:34,229
+Because a robot learns the way an apprentice does: by watching hands.
+
+28
+00:01:34,229 --> 00:01:38,315
+How you grip a pan, fold a towel, or turn a screw.
+
+29
+00:01:38,315 --> 00:01:42,752
+That is real human data, and it is in high demand.
+
+30
+00:01:44,200 --> 00:01:46,788
+But raw video is only half the job.
+
+31
+00:01:46,788 --> 00:01:49,006
+Next comes the Data Annotator.
+
+32
+00:01:49,006 --> 00:01:52,037
+They draw boxes around hands and objects,
+
+33
+00:01:52,037 --> 00:01:54,255
+mark keypoints on the fingers,
+
+34
+00:01:54,255 --> 00:01:58,968
+and tag every action on the timeline: pick up, pour, place.
+
+35
+00:02:00,200 --> 00:02:02,850
+Then a QA Specialist checks the work.
+
+36
+00:02:02,850 --> 00:02:05,571
+Does each clip match the project spec?
+
+37
+00:02:05,571 --> 00:02:09,867
+Are the labels correct? Did everyone on camera give consent?
+
+38
+00:02:09,867 --> 00:02:12,223
+Only accepted work moves on.
+
+39
+00:02:13,700 --> 00:02:15,504
+This is where EgvoX comes in.
+
+40
+00:02:15,504 --> 00:02:18,553
+EgvoX is a marketplace for egocentric video data.
+
+41
+00:02:18,553 --> 00:02:22,411
+It connects Dataset Vendors and Enterprises with Contributors,
+
+42
+00:02:22,411 --> 00:02:24,938
+Data Annotators and QA Specialists.
+
+43
+00:02:25,950 --> 00:02:30,628
+A vendor creates a project with a clear spec, browses the talent,
+
+44
+00:02:30,628 --> 00:02:33,722
+presses Recruit, and sends a private offer.
+
+45
+00:02:33,722 --> 00:02:36,744
+Funds are reserved before any work begins,
+
+46
+00:02:36,744 --> 00:02:39,541
+so everyone knows the job is real.
+
+47
+00:02:40,450 --> 00:02:43,177
+Contributors record and upload privately.
+
+48
+00:02:43,177 --> 00:02:47,433
+Raw video stays private, and only consented previews are shared.
+
+49
+00:02:47,433 --> 00:02:51,822
+QA reviews each unit, and payment is made for every accepted unit.
+
+50
+00:02:51,822 --> 00:02:54,433
+No chat, and no public price wars.
+
+51
+00:02:55,450 --> 00:02:59,455
+Your workspace dashboard keeps track of it all: work orders,
+
+52
+00:02:59,455 --> 00:03:03,943
+accepted units, earnings and payouts, in US dollars or rupiah.
+
+53
+00:03:05,200 --> 00:03:07,060
+So, what's in it for you?
+
+54
+00:03:07,060 --> 00:03:10,556
+Flexible work, from home, on your own schedule.
+
+55
+00:03:10,556 --> 00:03:13,829
+Your daily routine becomes a valuable skill.
+
+56
+00:03:13,829 --> 00:03:18,791
+And you earn in US dollars for every accepted hour of footage.
+
+57
+00:03:19,950 --> 00:03:20,374
+Ready?
+
+58
+00:03:20,374 --> 00:03:24,398
+Step one: create your EgvoX account and choose your role.
+
+59
+00:03:24,398 --> 00:03:28,422
+Step two: build your capability profile and get verified.
+
+60
+00:03:28,422 --> 00:03:33,149
+Step three: accept an offer, record to the spec, and get paid.
+
+61
+00:03:34,450 --> 00:03:37,577
+Join the EgvoX marketplace today. Visit www.egvox.com,
+
+62
+00:03:37,577 --> 00:03:40,590
+and follow us on Instagram at @egvox.robotics.
