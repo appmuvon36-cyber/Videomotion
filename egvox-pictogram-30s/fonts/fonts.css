@@ -1,0 +1,4 @@
+@font-face { font-family: 'Inter'; src: url(Inter-Bold.otf); font-weight: 600 700; font-display: block; }
+@font-face { font-family: 'Inter'; src: url(Inter-ExtraBold.otf); font-weight: 800; font-display: block; }
+@font-face { font-family: 'Inter'; src: url(Inter-Black.otf); font-weight: 900; font-display: block; }
+@font-face { font-family: 'Mono'; src: url(DejaVuSansMono.ttf); font-weight: 100 900; font-display: block; }

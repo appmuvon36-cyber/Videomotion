@@ -5,6 +5,7 @@
   const VO_DUR = window.VO_DUR || {};
 
   // ───────── VO script (captions come from it) ─────────
+  const CUT = window.CUT || null;
   const VO = {
     V01: 'Robots are learning to cook, clean and sort boxes. And they learn from you.',
     V02: 'Robot makers need real human data, and the data labeling industry is growing around thirty percent a year.',
@@ -16,11 +17,12 @@
     V08: 'Record to the project spec, and get paid for every accepted hour of footage.',
     V09: 'Join EgvoX today. Visit www.egvox.com, and follow us at @egvox.robotics.',
   };
+  if (CUT) Object.assign(VO, CUT.VO);
   const voLen = (id) => VO_DUR[id] ?? (VO[id].split(/\s+/).length / 2.5 + 0.3);
 
   // ───────── blocks → shots on the beat grid ─────────
   // [kind, weight] (weight 0 = fixed 2 beats)
-  const BLOCKS = [
+  const BLOCKS = CUT ? CUT.BLOCKS : [
     ['V01', [['arm', 4], ['fromyou', 3]]],
     ['V02', [['count', 1]]],
     ['V03', [['chap2', 0], ['headcam', 1], ['chestcam', 1], ['pov', 1.2]]],
@@ -31,19 +33,19 @@
     ['V08', [['paid', 1]]],
     ['V09', [['join', 1]]],
   ];
-  const LEAD = 0.25, TAIL = 0.45;
+  const LEAD = CUT ? CUT.LEAD : 0.25, TAIL = CUT ? CUT.TAIL : 0.45, ENDTAIL = CUT ? CUT.ENDTAIL : 3.0, U = CUT ? B / 2 : B;   // U = snap unit
   const SHOTS = [], CUES = [], VOEV = [];
   let t = 0;
   for (const [id, list] of BLOCKS) {
-    const fixed = list.filter((s) => !s[1]).length * 2;
-    const minBeats = fixed + list.filter((s) => s[1]).length * 3;
-    const tail = id === 'V09' ? 3.0 : TAIL;
-    const nb = Math.max(minBeats, Math.ceil((LEAD + voLen(id) + tail) / B - 1e-6));
+    const k = B / U, fixed = list.filter((s) => !s[1]).length * 2 * k;
+    const minBeats = fixed + list.filter((s) => s[1]).length * 3 * k;
+    const tail = id === BLOCKS[BLOCKS.length - 1][0] ? ENDTAIL : TAIL;
+    const nb = Math.max(minBeats, Math.ceil((LEAD + voLen(id) + tail) / U - 1e-6));
     const flex = nb - fixed, wsum = list.reduce((a, s) => a + s[1], 0);
     let given = 0; const flexShots = list.filter((s) => s[1]);
-    const beats = list.map((s) => { if (!s[1]) return 2; const isLast = s === flexShots[flexShots.length - 1]; const b = isLast ? flex - given : Math.max(3, Math.round(flex * s[1] / wsum)); given += b; return b; });
+    const beats = list.map((s) => { if (!s[1]) return 2 * k; const isLast = s === flexShots[flexShots.length - 1]; const b = isLast ? flex - given : Math.max(3 * k, Math.round(flex * s[1] / wsum)); given += b; return b; });
     const t0 = t;
-    list.forEach((s, i) => { SHOTS.push({ t0: t, t1: t + beats[i] * B, kind: s[0], vo: id }); t += beats[i] * B; });
+    list.forEach((s, i) => { SHOTS.push({ t0: t, t1: t + beats[i] * U, kind: s[0], vo: id }); t += beats[i] * U; });
     VOEV.push({ id, t: +(t0 + LEAD).toFixed(4), d: voLen(id) });
     // captions: split the line into phrases ≤ 46 chars, time by length
     // sentences first, then long sentences split at a comma (or the middle word) so no phrase runs past ~46 chars
@@ -314,7 +316,7 @@
   };
 
   // ───────── HUD + kit + captions ─────────
-  const KIT = [['pov', 'cam'], ['annot', 'bbox'], ['qa', 'check'], ['offer', 'store'], ['paid', 'coin']];
+  const KIT = (CUT ? CUT.KIT : [['pov', 'cam'], ['annot', 'bbox'], ['qa', 'check'], ['offer', 'store'], ['paid', 'coin']]).filter(([k]) => first(k));
   function hud(ctx, tt, s, P) {
     const fg = P.fg, ch = CH[s.kind];
     ctx.save(); ctx.font = F.mono(22); ctx.letterSpacing = '3px'; ctx.fillStyle = rgba(fg, .82);
@@ -385,7 +387,7 @@
   SHOTS.forEach((s, i) => EV.push({ t: +s.t0.toFixed(4), type: 'shot', kind: s.kind, ch: CH[s.kind], t1: +s.t1.toFixed(4) }));
   VOEV.forEach((v) => EV.push({ t: v.t, type: 'vo', id: v.id, d: +v.d.toFixed(3) }));
   for (const [k] of KIT) EV.push({ t: +first(k).t1.toFixed(4), type: 'kit' });
-  const cnt = first('count'); EV.push({ t: +(cnt.t0 + 2.2).toFixed(4), type: 'slam' });
+  const cnt = first('count'); if (cnt) EV.push({ t: +(cnt.t0 + 2.2).toFixed(4), type: 'slam' });
   const lg = first('chap5'); EV.push({ t: +(lg.t0 + B).toFixed(4), type: 'logo' });
   const jn = first('join'); EV.push({ t: +jn.t0.toFixed(4), type: 'logo' });
   EV.sort((a, b) => a.t - b.t);

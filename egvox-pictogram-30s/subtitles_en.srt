@@ -1,0 +1,35 @@
+1
+00:00:00,120 --> 00:00:02,628
+Robots are learning to cook,
+
+2
+00:00:02,628 --> 00:00:06,747
+clean and sort boxes. And they learn from you.
+
+3
+00:00:07,120 --> 00:00:09,385
+It starts with egocentric video.
+
+4
+00:00:09,385 --> 00:00:12,640
+A camera on your head, a camera on your chest.
+
+5
+00:00:13,120 --> 00:00:15,980
+EgvoX is the marketplace that connects it all.
+
+6
+00:00:16,370 --> 00:00:18,049
+Record to the project spec,
+
+7
+00:00:18,049 --> 00:00:21,035
+and get paid for every accepted hour of footage.
+
+8
+00:00:21,370 --> 00:00:24,053
+Visit www.egvox.com,
+
+9
+00:00:24,053 --> 00:00:28,480
+and follow us at @egvox.robotics.
