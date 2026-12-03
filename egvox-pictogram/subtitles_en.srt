@@ -1,91 +1,91 @@
 1
-00:00:00,250 --> 00:00:02,482
+00:00:00,250 --> 00:00:02,855
 Robots are learning to cook,
 
 2
-00:00:02,482 --> 00:00:06,150
+00:00:02,855 --> 00:00:07,134
 clean and sort boxes. And they learn from you.
 
 3
-00:00:07,250 --> 00:00:09,702
+00:00:08,250 --> 00:00:10,873
 Robot makers need real human data,
 
 4
-00:00:09,702 --> 00:00:12,082
+00:00:10,873 --> 00:00:13,419
 and the data labeling industry is
 
 5
-00:00:12,082 --> 00:00:14,750
+00:00:13,419 --> 00:00:16,274
 growing around thirty percent a year.
 
 6
-00:00:15,750 --> 00:00:18,232
+00:00:17,250 --> 00:00:19,854
 It starts with egocentric video.
 
 7
-00:00:18,232 --> 00:00:21,800
+00:00:19,854 --> 00:00:23,596
 A camera on your head, a camera on your chest.
 
 8
-00:00:21,800 --> 00:00:24,050
+00:00:23,596 --> 00:00:25,956
 First person, hands in frame.
 
 9
-00:00:24,750 --> 00:00:27,021
+00:00:26,750 --> 00:00:30,791
 Cooking. Cleaning. Repairs. Warehouse work.
 
 10
-00:00:27,021 --> 00:00:29,450
+00:00:30,791 --> 00:00:35,113
 Your everyday activities become training data.
 
 11
-00:00:30,250 --> 00:00:33,219
+00:00:36,250 --> 00:00:39,581
 Then Data Annotators label it: the hands,
 
 12
-00:00:33,219 --> 00:00:36,550
+00:00:39,581 --> 00:00:43,318
 the objects, and every action on the timeline.
 
 13
-00:00:37,250 --> 00:00:40,183
+00:00:44,250 --> 00:00:47,851
 QA Specialists check every clip independently:
 
 14
-00:00:40,183 --> 00:00:42,350
+00:00:47,851 --> 00:00:50,513
 against the spec, and for consent.
 
 15
-00:00:43,250 --> 00:00:46,001
+00:00:51,250 --> 00:00:54,691
 EgvoX is the marketplace that connects it all.
 
 16
-00:00:46,001 --> 00:00:48,154
+00:00:54,691 --> 00:00:57,385
 Vendors post projects. Contributors,
 
 17
-00:00:48,154 --> 00:00:51,024
+00:00:57,385 --> 00:01:00,976
 annotators and QA specialists list their skills.
 
 18
-00:00:51,024 --> 00:00:53,894
+00:01:00,976 --> 00:01:04,567
 Private offers, funds reserved, private uploads.
 
 19
-00:00:53,894 --> 00:00:55,694
+00:01:04,567 --> 00:01:06,367
 No public price wars.
 
 20
-00:00:56,250 --> 00:00:58,374
+00:01:07,250 --> 00:01:08,929
 Record to the project spec,
 
 21
-00:00:58,374 --> 00:01:02,150
+00:01:08,929 --> 00:01:11,915
 and get paid for every accepted hour of footage.
 
 22
-00:01:03,250 --> 00:01:05,551
+00:01:12,750 --> 00:01:17,658
 Join EgvoX today. Visit www.egvox.com,
 
 23
-00:01:05,551 --> 00:01:07,550
+00:01:17,658 --> 00:01:21,920
 and follow us at @egvox.robotics.
