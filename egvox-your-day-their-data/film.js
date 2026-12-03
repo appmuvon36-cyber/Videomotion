@@ -28,7 +28,9 @@ export const VO = {
   V16: 'Ready? Step one: create your EgvoX account and choose your role. Step two: build your capability profile and get verified. Step three: accept an offer, record to the spec, and get paid.',
   V17: 'Join the EgvoX marketplace today. Visit www.egvox.com, and follow us on Instagram at @egvox.robotics.',
 };
-const LESSON = { V02: [1, 'What is egocentric video?'], V05: [2, 'A short history'], V08: [3, 'Why first person?'], V09: [4, 'The Data Annotator'], V10: [5, 'The QA Specialist'], V11: [6, 'Meet EgvoX'], V15: [7, 'What you get'] };
+const CUT = (typeof window !== 'undefined' && window.CUT) || null;
+if (CUT) Object.assign(VO, CUT.VO || {});
+const LESSON = CUT ? {} : { V02: [1, 'What is egocentric video?'], V05: [2, 'A short history'], V08: [3, 'Why first person?'], V09: [4, 'The Data Annotator'], V10: [5, 'The QA Specialist'], V11: [6, 'Meet EgvoX'], V15: [7, 'What you get'] };
 const N_LESSONS = 7;
 const COL = { paper: PAL.paper, ink: PAL.ink, accent: EG.orange, blue: PAL.blue, pink: PAL.pink, avocado: PAL.avocado, mustard: PAL.mustard, powder: '#A9C9D6', plum: PAL.plum };
 const GROUND = { V01: COL.blue, V02: COL.pink, V03: COL.pink, V04: COL.pink, V05: COL.mustard, V06: COL.mustard, V07: COL.mustard, V08: COL.avocado, V09: COL.powder,
@@ -45,13 +47,13 @@ const estimate = id => VO[id].split(/\s+/).length / 2.55 + 0.3;
 export function setup(durs) {
   D = durs || {};
   const S = []; let t = 0;
-  const ids = Object.keys(VO);
+  const ids = CUT ? CUT.ids : Object.keys(VO);
   for (const id of ids) {
-    const vd = D[id] ?? estimate(id), lead = LESSON[id] ? LEAD + 0.25 : LEAD;
-    const beats = Math.max(8, Math.ceil((lead + vd + (id === 'V17' ? 1.2 : TAIL)) / BEAT - 1e-6));
+    const vd = D[id] ?? estimate(id), lead = CUT ? CUT.lead : LESSON[id] ? LEAD + 0.25 : LEAD;
+    const beats = Math.max(CUT ? 6 : 8, Math.ceil((lead + vd + (id === 'V17' ? (CUT ? 0.6 : 1.2) : CUT ? CUT.tail : TAIL)) / BEAT - 1e-6));
     S.push({ id, t0: t, t1: t + beats * BEAT, beats, vo: { t: t + lead, d: vd } }); t += beats * BEAT;
   }
-  S.push({ id: 'END', t0: t, t1: t + 12 * BEAT, beats: 12 }); t += 12 * BEAT;
+  const eb = CUT ? CUT.endBeats : 12; S.push({ id: 'END', t0: t, t1: t + eb * BEAT, beats: eb }); t += eb * BEAT;
   T = { S, dur: t };
   buildEvents();
 }
@@ -59,7 +61,7 @@ export const DUR = () => T.dur;
 const sec = id => T.S.find(s => s.id === id);
 export function section(t) { return T.S.find(s => t >= s.t0 && t < s.t1) || T.S[T.S.length - 1]; }
 // when a phrase is spoken (proportional to its position in the line; good to ~0.3 s once real durations are in)
-const wt = (id, phrase, off = 0) => { const s = sec(id), i = VO[id].indexOf(phrase); return s.vo.t + s.vo.d * Math.max(0, i) / VO[id].length + off; };
+const wt = (id, phrase, off = 0) => { const s = sec(id); if (!s) return -1000; const i = VO[id].indexOf(phrase); return i < 0 ? s.vo.t + s.vo.d * 0.5 + off : s.vo.t + s.vo.d * i / VO[id].length + off; };
 const B = (s, b) => s.t0 + b * BEAT;
 const pop = (t, t0, d = 0.28) => back(seg(t, t0, t0 + d), 1.9);
 const blinkAt = (u, ts) => ts.some(b => u > b && u < b + 0.13) ? 1 : 0;
@@ -394,7 +396,7 @@ SC.V08 = (ctx, t, s) => {
   if (wk > 0) { const hand = toScreen(pose, [140, -330]); dashed(ctx, [[1370, 450], [1100, 380], hand], 4, 14, 10, -t * 40, COL.ink, wk); }
   acts.forEach((a, i) => label(ctx, t, wt('V08', a[1]), a[2], 760 + i * 200, 300, { px: 44, weight: 700, track: 8, fill: i === cur ? EG.orangeD : COL.ink }));
   const dk = wt('V08', 'real human data');
-  if (t > dk) { const k = pop(t, dk); ctx.save(); ctx.translate(1640, 230); ctx.scale(k, k); star(ctx, 0, 0, 120, { n: 12, inner: 0.7, fill: PAL.white, line: 3.6 }); text(ctx, 'HIGH', 0, -6, { font: '40px Slab', fill: COL.ink, align: 'center' }); text(ctx, 'DEMAND', 0, 34, { font: '30px Slab', fill: EG.orangeD, align: 'center' }); ctx.restore();
+  if (t > dk) { const k = pop(t, dk); ctx.save(); ctx.translate(1560, 240); ctx.scale(k, k); star(ctx, 0, 0, 120, { n: 12, inner: 0.7, fill: PAL.white, line: 3.6 }); text(ctx, 'HIGH', 0, -6, { font: '40px Slab', fill: COL.ink, align: 'center' }); text(ctx, 'DEMAND', 0, 34, { font: '30px Slab', fill: EG.orangeD, align: 'center' }); ctx.restore();
     tag(ctx, t, dk + 0.2, 'Real human data', 960, 640, { align: 'center' }); }
   return { focus: [960, 520] };
 };
@@ -410,9 +412,9 @@ SC.V09 = (ctx, t, s) => {
   drawTV(ctx, 1240, 420, 820, 470, (g, w, h) => {
     if (real) { img(g, 'mk_ops_annot', 0, 0, w, h, { contain: false }); return; }
     const P = pov(g, w, h * 0.82, { s: 0.75, knife: true, left: [w * 0.38 + Math.sin(twos(t) * 6) * 6, h * 0.55], right: [w * 0.62, h * 0.56] });
-    const box = (x, y, bw, bh, c, lab, t0) => { const k = seg(t, t0, t0 + 0.5); if (k <= 0) return; ink(g, subpath([[x, y], [x + bw, y], [x + bw, y + bh], [x, y + bh], [x, y]], eo(k)), 5, { color: c, taper: false, seed: 980 + x });
-      if (k >= 1) { shape(g, rect(x, y - 30, measure(g, lab, '600 20px Jost') + 20, 30), { fill: c, line: 0, off: [0, 0], grain: 0 }); text(g, lab, x + 10, y - 9, { font: '600 20px Jost', fill: PAL.white }); } };
-    box(P.L[0] - 60, P.L[1] - 60, 120, 110, EG.orange, 'HAND', tA); box(P.R[0] - 60, P.R[1] - 60, 120, 110, EG.orange, 'HAND', tA + 0.3); box(w * 0.34, h * 0.42, w * 0.32, h * 0.12, EG.teal, 'CARROT', tA + 0.7);
+    const box = (x, y, bw, bh, c, lab, t0, below = true) => { const k = seg(t, t0, t0 + 0.5); if (k <= 0) return; ink(g, subpath([[x, y], [x + bw, y], [x + bw, y + bh], [x, y + bh], [x, y]], eo(k)), 5, { color: c, taper: false, seed: 980 + x });
+      if (k >= 1) { const ly = below ? y + bh : y - 30; shape(g, rect(x, ly, measure(g, lab, '600 20px Jost') + 20, 30), { fill: c, line: 0, off: [0, 0], grain: 0 }); text(g, lab, x + 10, ly + 21, { font: '600 20px Jost', fill: PAL.white }); } };
+    box(P.L[0] - 60, P.L[1] - 60, 120, 110, EG.orange, 'HAND', tA); box(P.R[0] - 60, P.R[1] - 60, 120, 110, EG.orange, 'HAND', tA + 0.3); box(w * 0.36, h * 0.40, w * 0.28, h * 0.10, EG.teal, 'CARROT', tA + 0.7, false);
     for (let k = 0; k < 8; k++) { const kp = pop(g ? t : 0, tK + k * 0.12, 0.2); if (kp <= 0) continue; const hnd = k < 4 ? P.L : P.R, a = -1.6 + (k % 4) * 0.45;
       shape(g, ellipse(hnd[0] + Math.cos(a) * 42, hnd[1] + Math.sin(a) * 42, 8 * kp, 8 * kp, 10), { fill: PAL.mustard, line: 2.4, seed: 990 + k, grain: 0 }); }
     // the action timeline strip
@@ -440,14 +442,14 @@ SC.V10 = (ctx, t, s) => {
     shape(ctx, rrect(780, y - 40, 60, 60, 8), { fill: PAL.white, line: 3.6, seed: 71 + i });
     check(ctx, 810, y - 10, 1, pop(t, t0), EG.teal); text(ctx, q[1], 870, y + 4, { font: '600 40px Jost', fill: COL.ink, track: 4 }); });
   // a clip card that gets the stamp
-  ctx.save(); ctx.translate(1560, 480); ctx.rotate(0.04);
+  ctx.save(); ctx.translate(1500, 480); ctx.rotate(0.04);
   shape(ctx, rrect(-200, -150, 400, 300, 16), { fill: PAL.ink, line: 0, seed: 75, off: [8, 8] });
   for (let i = 0; i < 6; i++) { shape(ctx, rect(-186 + i * 66, -140, 30, 18), { fill: COL.paper, line: 0, seed: 76, off: [0, 0], grain: 0 }); shape(ctx, rect(-186 + i * 66, 122, 30, 18), { fill: COL.paper, line: 0, seed: 77, off: [0, 0], grain: 0 }); }
   ctx.save(); ctx.beginPath(); ctx.rect(-180, -110, 360, 220); ctx.clip(); ctx.translate(-180, -110); pov(ctx, 360, 220, { s: 0.42 }); ctx.restore();
   if (hit) { const k = pop(t, tS, 0.2); ctx.save(); ctx.rotate(-0.18); ctx.scale(k * 1, k * 1); shape(ctx, rrect(-170, -48, 340, 96, 12), { fill: 'rgba(0,0,0,0)', line: 0 }); ink(ctx, rrect(-170, -48, 340, 96, 12), 8, { closed: true, color: EG.teal, seed: 78 });
     text(ctx, 'ACCEPTED', 0, 22, { font: '64px Slab', fill: EG.teal, align: 'center' }); ctx.restore(); }
   ctx.restore();
-  return { focus: [1560, 480] };
+  return { focus: [1500, 480] };
 };
 const ROLES = [['Dataset Vendors', 'VENDOR', 'folder'], ['Enterprises', 'ENTERPRISE', 'building'], ['Contributors', 'CONTRIBUTOR', 'cam'], ['Data Annotators', 'ANNOTATOR', 'box'], ['QA Specialists', 'QA', 'check']];
 function roleIcon(ctx, kind, x, y, s) {
@@ -465,7 +467,7 @@ SC.V11 = (ctx, t, s) => {
   const lk = pop(t, wt('V11', 'EgvoX comes'));
   if (lk > 0) { ctx.save(); ctx.translate(W / 2, 400); ctx.scale(lk, lk); star(ctx, 0, 0, 380, { n: 18, inner: 0.82, fill: PAL.mustardL, line: 4, rot: twos(t) * 0.05 }); ctx.restore(); logoCard(ctx, W / 2, 400, 520, lk); }
   label(ctx, t, wt('V11', 'a marketplace'), 'THE MARKETPLACE FOR EGOCENTRIC VIDEO DATA', W / 2, 640, { px: 30, track: 5 });
-  ROLES.forEach((r, i) => { const t0 = wt('V11', r[0]), k = pop(t, t0); if (k <= 0) return; const x = 300 + i * 330, y = 790;
+  ROLES.forEach((r, i) => { const t0 = CUT ? s.vo.t + s.vo.d * 0.6 + i * 0.22 : wt('V11', r[0]), k = pop(t, t0); if (k <= 0) return; const x = 300 + i * 330, y = 790;
     ctx.save(); ctx.translate(x, y); ctx.scale(k, k);
     shape(ctx, ellipse(0, 0, 92, 92, 50), { fill: COL.paper, line: 4.4, seed: 1110 + i, grain: 0.15 }); roleIcon(ctx, r[2], 0, -6, 0.95);
     ctx.restore(); label(ctx, t, t0 + 0.1, r[1], x, y + 124, { px: 24, weight: 700, track: 4 }); });
@@ -604,7 +606,8 @@ SC.END = (ctx, t, s) => {
 };
 
 // ------------------------------------------------------------------ renderer + transitions
-function drawSection(ctx, t, s) { ctx.save(); const r = SC[s.id](ctx, t, s) || {}; lessonHeader(ctx, t, s); ctx.restore(); return r; }
+let NOHEAD = false;
+function drawSection(ctx, t, s) { ctx.save(); const r = SC[s.id](ctx, t, s) || {}; if (!NOHEAD) lessonHeader(ctx, t, s); ctx.restore(); return r; }
 const HISTORY = new Set(['V06', 'V07']);
 export function renderFilm(ctx, t, Q) {
   setClock(t);
@@ -637,7 +640,53 @@ export function renderFilm(ctx, t, Q) {
   paperFinish(ctx, W, H, 1);
   if (!(Q && Q.has('nosubs'))) subtitle(ctx, t);
 }
-export function texts(t) {
+// ------------------------------------------------------------------ 9:16: the landscape stage framed in a portrait page
+let STAGE = null;
+const PW = 1080, PH = 1920, PS = 0.7, PY = 600;
+function currentLesson(t) { let L = null; for (const s of T.S) { if (s.t0 > t + 1e-6) break; if (LESSON[s.id]) L = [s, LESSON[s.id]]; else if (s.id === 'V01') L = null; else if (s.id === 'V16') L = [s, [0, 'How to join']]; else if (s.id === 'V17') L = [s, [0, 'Join EgvoX today']]; } return L; }
+function subtitleP(ctx, t) {
+  const cue = subs().find(s => t >= s.t0 && t < s.t1); if (!cue) return;
+  const a = Math.min(ss(seg(t, cue.t0, cue.t0 + 0.16)), 1 - ss(seg(t, cue.t1 - 0.16, cue.t1)));
+  const f = fit(ctx, cue.text, '600 {px}px Jost', 54, 900, 2, 40);
+  const lw = Math.max(...f.lines.map(l => measure(ctx, l, f.font))), w = lw + 100, h = 50 + f.lines.length * f.px * 1.25, x = PW / 2 - w / 2, y = 1480 - h / 2;
+  ctx.save(); ctx.globalAlpha = a; ctx.translate(0, (1 - a) * 12);
+  shape(ctx, rrect(x, y, w, h, 16), { fill: COL.paper, line: 3.6, seed: 905, grain: 0.15, breaks: 0.08, off: [6, 6] });
+  f.lines.forEach((l, i) => text(ctx, l, PW / 2, y + 25 + f.px * 0.95 + i * f.px * 1.25, { font: f.font, fill: COL.ink, align: 'center' }));
+  ctx.restore();
+}
+function renderPortrait(ctx, t, Q) {
+  if (!STAGE) STAGE = new OffscreenCanvas(W, H);
+  const g = STAGE.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0);
+  NOHEAD = true; renderFilm(g, t, new URLSearchParams('nosubs=1')); NOHEAD = false;
+  setClock(t);
+  const s = section(t), col = GROUND[s.id] || COL.paper;
+  ctx.fillStyle = shade(col, 0.06); ctx.fillRect(0, 0, PW, PH);
+  rays(ctx, PW / 2, 330, 28, 1300, tint(col, 0.25), { rot: twos(t) * 0.02, alpha: 0.5 });
+  const fw = W * PS, fh = H * PS, fx = (PW - fw) / 2, fy = PY;
+  shape(ctx, rect(-20, fy - 14, PW + 40, fh + 28), { fill: COL.ink, line: 0, off: [0, 0], grain: 0 });
+  ctx.drawImage(STAGE, fx, fy, fw, fh);
+  ink(ctx, [[-10, fy], [PW + 10, fy]], 6, { seed: 970 }); ink(ctx, [[-10, fy + fh], [PW + 10, fy + fh]], 6, { seed: 971 });
+  // top band: logo + the lesson in progress
+  const im = IMG().logo; if (im) { const lw = 300, lh = lw * im.height / im.width; shape(ctx, rrect(PW / 2 - lw / 2 - 26, 92 - lh / 2 - 18, lw + 52, lh + 36, 18), { fill: PAL.white, line: 3.6, seed: 972, off: [6, 5] }); ctx.drawImage(im, PW / 2 - lw / 2, 92 - lh / 2, lw, lh); }
+  const L = currentLesson(t);
+  if (L) { const [ls, [n, title]] = L, k = eo(seg(twos(t), ls.t0 + 0.1, ls.t0 + 0.5));
+    ctx.save(); ctx.globalAlpha = k; ctx.translate(0, (1 - k) * 20);
+    if (n) { shape(ctx, ellipse(PW / 2, 300, 62, 62, 40), { fill: COL.ink, line: 0, seed: 973, off: [0, 0] }); text(ctx, String(n), PW / 2, 326, { font: '72px Slab', fill: COL.paper, align: 'center' });
+      text(ctx, `LESSON ${n} OF ${N_LESSONS}`, PW / 2, 412, { font: '600 28px Jost', fill: COL.ink, align: 'center', track: 8 }); }
+    const f = fit(ctx, title, '{px}px Slab', 84, 990, 1, 44);
+    f.lines.forEach((l, i) => text(ctx, l, PW / 2, (n ? 505 : 380) + i * f.px * 1.05, { font: f.font, fill: COL.ink, plate: PAL.white, off: [5, 5], align: 'center' }));
+    ctx.restore();
+  } else if (s.id === 'V01') { text(ctx, 'Learn & Earn', PW / 2, 330, { font: '700 92px Oleo', fill: COL.ink, plate: PAL.mustard, off: [5, 4], align: 'center' });
+    text(ctx, 'Egocentric video · Data annotation', PW / 2, 440, { font: '600 34px Jost', fill: COL.ink, align: 'center' }); text(ctx, 'The EgvoX marketplace', PW / 2, 492, { font: '600 34px Jost', fill: COL.ink, align: 'center' }); }
+  // footer
+  text(ctx, 'www.egvox.com  ·  @egvox.robotics', PW / 2, 1830, { font: '600 34px Jost', fill: COL.ink, align: 'center', track: 2 });
+  paperFinish(ctx, PW, PH, 1);
+  if (!(Q && Q.has('nosubs'))) subtitleP(ctx, t);
+  if (s.id === 'END') { const close = eio(seg(t, s.t1 - 2.2, s.t1 - 0.8)); if (close > 0) { ctx.save(); ctx.globalAlpha = close; ctx.fillStyle = COL.ink; ctx.fillRect(0, 0, PW, PH); ctx.restore(); } }
+}
+export function render(ctx, t, Q) { if (Q && Q.get('portrait') === '1') renderPortrait(ctx, t, Q); else renderFilm(ctx, t, Q); }
+export function texts(t, portrait) {
+  if (portrait) { const cue = subs().find(s => t >= s.t0 && t < s.t1); return cue ? [{ id: 'cap', text: cue.text, x0: 60, y0: 1380, x1: 1020, y1: 1580, pass: true }] : []; }
   const cue = subs().find(s => t >= s.t0 && t < s.t1);
   return cue ? [{ id: 'cap', text: cue.text, x0: 280, y0: 950, x1: 1640, y1: 1030, pass: true }] : [];
 }
@@ -670,5 +719,7 @@ function buildEvents() {
   ['Step one', 'Step two', 'Step three'].forEach((p, i) => { ev(wt('V16', p), 'stamp'); ev(wt('V16', p) + 0.35, 'pop'); });
   const v17 = sec('V17'); ev(v17.t0 - BEAT, 'silence', { dur: BEAT }); ev(v17.t0 + 0.2, 'burst'); ev(wt('V17', 'Visit'), 'pop'); ev(wt('V17', 'follow us'), 'pop');
   const e = sec('END'); ev(e.t1 - 2.2, 'iris', { dur: 1.4 }); ev(e.t1 - 0.8, 'final');
+  if (CUT) ROLES.forEach((r, i) => ev(sec('V11').vo.t + sec('V11').vo.d * 0.6 + i * 0.22, 'pop'));
+  EVS = EVS.filter(e => e.t >= 0 && !(CUT && e.type === 'pop' && Math.abs(e.t - sec('V11').vo.t - sec('V11').vo.d * 0.5) < 1e-3));
   EVS.sort((a, b) => a.t - b.t);
 }

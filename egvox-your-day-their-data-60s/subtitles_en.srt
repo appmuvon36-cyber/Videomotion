@@ -1,0 +1,63 @@
+1
+00:00:00,250 --> 00:00:00,682
+Hello,
+
+2
+00:00:00,682 --> 00:00:05,872
+and welcome to today's lesson: how your everyday life can teach a robot,
+
+3
+00:00:05,872 --> 00:00:07,672
+and pay you for it.
+
+4
+00:00:08,250 --> 00:00:10,097
+Method one: the head camera.
+
+5
+00:00:10,097 --> 00:00:12,207
+Strapped to a headband or a cap,
+
+6
+00:00:12,207 --> 00:00:15,986
+it follows your gaze and catches both hands at work.
+
+7
+00:00:16,250 --> 00:00:19,248
+Method two: the chest camera. Clipped to a harness,
+
+8
+00:00:19,248 --> 00:00:23,949
+it stays steady and keeps your hands and tools in the center of the frame.
+
+9
+00:00:24,250 --> 00:00:26,435
+Next comes the Data Annotator.
+
+10
+00:00:26,435 --> 00:00:29,770
+They draw boxes around hands and objects.
+
+11
+00:00:30,250 --> 00:00:32,339
+This is where EgvoX comes in.
+
+12
+00:00:32,339 --> 00:00:36,219
+EgvoX is a marketplace for egocentric video data.
+
+13
+00:00:36,750 --> 00:00:40,059
+Flexible work, from home, on your own schedule.
+
+14
+00:00:40,059 --> 00:00:44,773
+And you earn in US dollars for every accepted hour of footage.
+
+15
+00:00:45,250 --> 00:00:50,214
+Join the EgvoX marketplace today. Visit www.egvox.com,
+
+16
+00:00:50,214 --> 00:00:54,792
+and follow us on Instagram at @egvox.robotics.

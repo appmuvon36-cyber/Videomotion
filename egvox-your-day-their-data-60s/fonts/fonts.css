@@ -1,0 +1,5 @@
+/* Offline substitutes (OFL) for the style's faces: kicker Lilita One (for Oleo Script), slab Bitter Black (for Alfa Slab One), geometric sans Poppins (for Jost). Family names kept so the engine's roles resolve. */
+@font-face { font-family: 'Oleo'; src: url(LilitaOne-latin.woff2) format('woff2'); font-weight: 400 700; font-display: block; }
+@font-face { font-family: 'Slab'; src: url(BitterBlack.ttf) format('truetype'); font-display: block; }
+@font-face { font-family: 'Jost'; src: url(Poppins-Medium.ttf) format('truetype'); font-weight: 100 550; font-display: block; }
+@font-face { font-family: 'Jost'; src: url(Poppins-Bold.ttf) format('truetype'); font-weight: 551 900; font-display: block; }

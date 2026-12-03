@@ -1,0 +1,12 @@
+EgvoX · "Your Day, Their Data" — Mid-century Cartoon · asset sources & licences
+
+Artwork    All characters (Ada, the Annotator, the QA Specialist, the Vendor, the robot apprentice), props and backgrounds drawn procedurally in code
+           (engine/, film.js). Engine and rig adapted from the Lemo-Opuscar Mid-century Cartoon demo (MIT). No generated images.
+Brand      EgvoX logo and UI/UX mockups supplied by the client (assets/). Dashboards shown with sample data.
+Music      Original cool-jazz combo synthesised in code (mix.py). No samples.
+Sound FX   Synthesised in code (mix.py + Lemo-Opuscar core/audio/sfx.py).
+Voice      Narration recorded by the client (assets/vo/V01–V17).
+Fonts      Lilita One (Juan Montoreano), Bitter (Huerta Tipográfica), Poppins (Indian Type Foundry) — SIL Open Font License 1.1.
+           Offline stand-ins for the style's Oleo Script / Alfa Slab One / Jost.
+Facts      FACTS.md (SenseCam 2004; EPIC-KITCHENS 2018; Ego4D 2021; 2026 robot-data demand).
+Style      Grammar learned from 1950s limited animation and classroom films; no character, drawing, lettering or music reproduced.
